@@ -936,6 +936,129 @@ body {
   transform: scale(1.06);
 }
 
+/* =========================================
+   Temporary Error Overlay (Matrix Glitch)
+   ========================================= */
+body.site-suspended {
+  background-color: #020a04;
+  overflow: hidden;
+}
+
+body.site-suspended .intro-cover-overlay,
+body.site-suspended .video-intro-overlay,
+body.site-suspended .app-wrapper,
+body.site-suspended .music-btn {
+  display: none !important;
+}
+
+.error-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: radial-gradient(circle at center, #061c0c 0%, #020a04 70%, #000000 100%);
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+body.site-suspended .error-overlay {
+  display: flex;
+}
+
+.matrix-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.72;
+}
+
+.error-center {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 24px;
+}
+
+.glitch-error {
+  position: relative;
+  font-family: 'Montserrat', 'Courier New', monospace;
+  font-size: clamp(64px, 16vw, 130px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  text-shadow:
+    -3px 0 rgba(255, 45, 85, 0.75),
+    3px 0 rgba(0, 255, 140, 0.85),
+    0 0 22px rgba(0, 255, 140, 0.7),
+    0 0 48px rgba(0, 255, 140, 0.35);
+  animation: glitchFlicker 2.4s infinite;
+  user-select: none;
+}
+
+.glitch-error::before,
+.glitch-error::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch-error::before {
+  color: #00ff8c;
+  z-index: -1;
+  animation: glitchSlice1 1.6s infinite linear alternate-reverse;
+}
+
+.glitch-error::after {
+  color: #ff2d55;
+  z-index: -2;
+  animation: glitchSlice2 1.2s infinite linear alternate-reverse;
+}
+
+.error-subtext {
+  margin-top: 14px;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  color: rgba(140, 255, 190, 0.75);
+  text-shadow: 0 0 8px rgba(0, 255, 140, 0.45);
+}
+
+@keyframes glitchFlicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    opacity: 1;
+    transform: skew(0deg);
+  }
+  20%, 24% {
+    opacity: 0.85;
+    transform: skew(-2deg);
+  }
+  55% {
+    opacity: 0.9;
+    transform: skew(2deg);
+  }
+}
+
+@keyframes glitchSlice1 {
+  0% { clip-path: inset(10% 0 70% 0); transform: translate(-3px, -1px); }
+  25% { clip-path: inset(40% 0 30% 0); transform: translate(3px, 1px); }
+  50% { clip-path: inset(75% 0 5% 0); transform: translate(-2px, 0); }
+  75% { clip-path: inset(20% 0 55% 0); transform: translate(2px, -1px); }
+  100% { clip-path: inset(55% 0 20% 0); transform: translate(-3px, 1px); }
+}
+
+@keyframes glitchSlice2 {
+  0% { clip-path: inset(60% 0 15% 0); transform: translate(3px, 1px); }
+  25% { clip-path: inset(15% 0 60% 0); transform: translate(-3px, -1px); }
+  50% { clip-path: inset(45% 0 35% 0); transform: translate(2px, 0); }
+  75% { clip-path: inset(5% 0 75% 0); transform: translate(-2px, 1px); }
+  100% { clip-path: inset(30% 0 45% 0); transform: translate(3px, -1px); }
+}
+
 .music-btn.playing {
   animation: pulseRing 2s infinite;
 }

@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Wedding Nikkah Invitation — Husna &amp; Najim</title>
-  <meta name="title" content="Wedding Nikkah Invitation — Husna &amp; Najim">
-  <meta name="description" content="Cordially invite your presence for the Marriage of Husna with Najim.">
-  <meta name="theme-color" content="#F4F7FB">
+  <title>503 Error — Service Unavailable</title>
+  <meta name="title" content="503 Error — Service Unavailable">
+  <meta name="description" content="This service is temporarily unavailable.">
+  <meta name="theme-color" content="#020a04">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -21,7 +21,16 @@
 
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="site-suspended">
+
+  <!-- Temporary Error Overlay (set SITE_SUSPENDED = false in script.js to restore) -->
+  <div id="errorOverlay" class="error-overlay" role="alert">
+    <canvas id="matrixCanvas" class="matrix-canvas"></canvas>
+    <div class="error-center">
+      <h1 class="glitch-error" data-text="ERROR">ERROR</h1>
+      <p class="error-subtext">HTTP 503 · SERVICE TEMPORARILY UNAVAILABLE</p>
+    </div>
+  </div>
 
   <!-- Intro Cover Splash Screen -->
   <div id="introCoverOverlay" class="intro-cover-overlay">
